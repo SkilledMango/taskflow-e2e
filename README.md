@@ -8,9 +8,9 @@ exactly the way a user would.
 Built as a portfolio project by **Or Shua**, Practical Software Engineer
 (Ruppin Technological Center, 2024–2026), to demonstrate production-style
 QA automation: page-object model, isolated test data, API-level checks,
-HTML reporting and CI.
+accessibility scanning, HTML reporting and CI.
 
-## What is covered (25 tests)
+## What is covered (29 tests)
 
 | Spec | Covers |
 |------|--------|
@@ -19,6 +19,7 @@ HTML reporting and CI.
 | `tests/filters.spec.ts` (4) | Status filter, priority filter, combined filters, empty-result state and reset |
 | `tests/isolation.spec.ts` (2) | A second user sees an empty board; cross-user API access returns 404 on GET/PUT/DELETE |
 | `tests/api.spec.ts` (5) | 201/409 register, identical 401s for wrong password vs unknown email, 401 without token, 400 validation, full CRUD cycle |
+| `tests/accessibility.spec.ts` (4) | axe-core scans (WCAG 2.0/2.1 A + AA, zero violations) of sign-in, registration, empty board and board with a task card; full axe JSON attached to the report |
 
 ## Design choices worth noting
 
@@ -35,6 +36,11 @@ HTML reporting and CI.
 - **Right level per assertion**: UI specs assert what users see; status-code
   and validation contracts are asserted at API level with Playwright's
   `request` fixture instead of being forced through the browser.
+- **Accessibility as a gate, not a report**: the axe scans assert zero
+  WCAG 2.1 AA violations. They caught a real defect on first run — muted
+  text on the board was 4.41:1 against the page background, below the
+  4.5:1 AA minimum — fixed in TaskFlow by darkening the `--muted` token
+  rather than weakening the test.
 - **Evidence on failure**: HTML report always; trace, screenshot and video
   retained on failure (uploaded as CI artifacts).
 
@@ -95,7 +101,8 @@ taskflow-e2e/
 │   ├── tasks.spec.ts
 │   ├── filters.spec.ts
 │   ├── isolation.spec.ts
-│   └── api.spec.ts
+│   ├── api.spec.ts
+│   └── accessibility.spec.ts
 └── .github/workflows/     # CI
 ```
 
@@ -104,7 +111,7 @@ taskflow-e2e/
 Deliberate scope, stated plainly: Chromium only for now (adding Firefox/WebKit
 projects is a few lines in `playwright.config.ts`); the suite tests the TaskFlow
 dev stack (Vite + `dotnet run`), not a production deployment; visual-regression
-and accessibility checks are natural next additions. TaskFlow's own xUnit suite
+checks are a natural next addition. TaskFlow's own xUnit suite
 (15 unit/integration tests) covers the backend internals — this suite covers
 the user-facing behaviour on top of it.
 
