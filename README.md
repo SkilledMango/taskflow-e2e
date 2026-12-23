@@ -8,9 +8,9 @@ exactly the way a user would.
 Built as a portfolio project by **Or Shua**, Practical Software Engineer
 (Ruppin Technological Center, 2024–2026), to demonstrate production-style
 QA automation: page-object model, isolated test data, API-level checks,
-accessibility scanning, HTML reporting and CI.
+accessibility scanning, responsive and keyboard coverage, HTML reporting and CI.
 
-## What is covered (29 tests)
+## What is covered (36 tests)
 
 | Spec | Covers |
 |------|--------|
@@ -20,6 +20,8 @@ accessibility scanning, HTML reporting and CI.
 | `tests/isolation.spec.ts` (2) | A second user sees an empty board; cross-user API access returns 404 on GET/PUT/DELETE |
 | `tests/api.spec.ts` (5) | 201/409 register, identical 401s for wrong password vs unknown email, 401 without token, 400 validation, full CRUD cycle |
 | `tests/accessibility.spec.ts` (4) | axe-core scans (WCAG 2.0/2.1 A + AA, zero violations) of sign-in, registration, empty board and board with a task card; full axe JSON attached to the report |
+| `tests/responsive.spec.ts` (3) | Mobile viewport (390x844, touch): sign-in fits with no horizontal overflow and registration works by tap, board columns stack vertically, new-task fields stack and the priority filter works |
+| `tests/keyboard.spec.ts` (4) | Keyboard-only use: sign-in tab order with visible focus, registration via Tab/Enter, task creation submitted with Enter, advancing a card with Tab + Enter |
 
 ## Design choices worth noting
 
@@ -102,7 +104,9 @@ taskflow-e2e/
 │   ├── filters.spec.ts
 │   ├── isolation.spec.ts
 │   ├── api.spec.ts
-│   └── accessibility.spec.ts
+│   ├── accessibility.spec.ts
+│   ├── responsive.spec.ts
+│   └── keyboard.spec.ts
 └── .github/workflows/     # CI
 ```
 
