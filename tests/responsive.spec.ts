@@ -91,8 +91,12 @@ test.describe('responsive (mobile viewport)', () => {
     expect(priorityBox!.y).toBeGreaterThan(statusBox!.y);
     expect(dueBox!.y).toBeGreaterThan(priorityBox!.y);
 
+    // Wait for each create to land before the next: filling the form while
+    // the previous save is still in flight races its reset.
     await authedTasksPage.createTask({ title: 'Urgent mobile', priority: 'High' });
+    await authedTasksPage.expectTaskInColumn('Urgent mobile', 'To do');
     await authedTasksPage.createTask({ title: 'Later mobile', priority: 'Low' });
+    await authedTasksPage.expectTaskInColumn('Later mobile', 'To do');
 
     await authedTasksPage.filterByPriority('High');
     await authedTasksPage.expectTaskInColumn('Urgent mobile', 'To do');

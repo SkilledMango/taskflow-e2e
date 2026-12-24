@@ -10,6 +10,8 @@ export class TasksPage {
   readonly signOutButton: Locator;
   readonly taskCount: Locator;
   readonly board: Locator;
+  /** Board-level error banner (load/mutation failures), not the form error. */
+  readonly errorMessage: Locator;
 
   // New-task form (scoped to its panel — the board has other Status/Priority selects).
   private readonly newTaskForm: Locator;
@@ -30,6 +32,7 @@ export class TasksPage {
     this.signOutButton = page.getByRole('button', { name: 'Sign out' });
     this.taskCount = page.locator('.task-count');
     this.board = page.locator('.board');
+    this.errorMessage = page.locator('p.error.panel');
 
     this.newTaskForm = page
       .locator('section.panel')

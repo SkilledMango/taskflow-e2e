@@ -8,9 +8,10 @@ exactly the way a user would.
 Built as a portfolio project by **Or Shua**, Practical Software Engineer
 (Ruppin Technological Center, 2024–2026), to demonstrate production-style
 QA automation: page-object model, isolated test data, API-level checks,
-accessibility scanning, responsive and keyboard coverage, HTML reporting and CI.
+accessibility scanning, responsive, keyboard and error-state coverage,
+HTML reporting and CI.
 
-## What is covered (36 tests)
+## What is covered (42 tests)
 
 | Spec | Covers |
 |------|--------|
@@ -22,6 +23,7 @@ accessibility scanning, responsive and keyboard coverage, HTML reporting and CI.
 | `tests/accessibility.spec.ts` (4) | axe-core scans (WCAG 2.0/2.1 A + AA, zero violations) of sign-in, registration, empty board and board with a task card; full axe JSON attached to the report |
 | `tests/responsive.spec.ts` (3) | Mobile viewport (390x844, touch): sign-in fits with no horizontal overflow and registration works by tap, board columns stack vertically, new-task fields stack and the priority filter works |
 | `tests/keyboard.spec.ts` (4) | Keyboard-only use: sign-in tab order with visible focus, registration via Tab/Enter, task creation submitted with Enter, advancing a card with Tab + Enter |
+| `tests/errors.spec.ts` (6) | Error states via route interception: invalid stored token and 401-on-load sign the user out and clear storage; 500 and network failure on load show an error but keep the session; failed create keeps the typed title; failed status change is reported and the card stays put |
 
 ## Design choices worth noting
 
@@ -43,6 +45,12 @@ accessibility scanning, responsive and keyboard coverage, HTML reporting and CI.
   text on the board was 4.41:1 against the page background, below the
   4.5:1 AA minimum — fixed in TaskFlow by darkening the `--muted` token
   rather than weakening the test.
+- **Failures are simulated, not hoped for**: `errors.spec.ts` uses
+  Playwright route interception to force 401/500/network failures
+  deterministically. It caught a real defect on first run — a failed
+  card status change was an unhandled rejection with no message to the
+  user — fixed in TaskFlow with a board-level error banner (and a
+  stale-response guard so overlapping loads cannot overwrite the board).
 - **Evidence on failure**: HTML report always; trace, screenshot and video
   retained on failure (uploaded as CI artifacts).
 
@@ -106,7 +114,8 @@ taskflow-e2e/
 │   ├── api.spec.ts
 │   ├── accessibility.spec.ts
 │   ├── responsive.spec.ts
-│   └── keyboard.spec.ts
+│   ├── keyboard.spec.ts
+│   └── errors.spec.ts
 └── .github/workflows/     # CI
 ```
 
