@@ -1,5 +1,7 @@
 # TaskFlow E2E — Playwright QA suite
 
+[![E2E (Playwright)](https://github.com/SkilledMango/taskflow-e2e/actions/workflows/e2e.yml/badge.svg)](https://github.com/SkilledMango/taskflow-e2e/actions/workflows/e2e.yml)
+
 End-to-end and API tests for [TaskFlow](https://github.com/SkilledMango/taskflow),
 a fullstack task manager (ASP.NET Core 8 API + React/TypeScript frontend).
 The suite drives the real stack — browser, Vite dev server, API and SQLite —
